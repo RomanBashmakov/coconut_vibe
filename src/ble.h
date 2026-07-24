@@ -1,15 +1,16 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
  *
- * Bluetooth LE HID-клавиатура "stm32_button".
+ * Bluetooth LE HID-клавиатура "Badge".
  *
  * Модуль реализует:
  *   - HIDS (Human Interface Device Service) поверх GATT;
  *   - рекламу (advertising) с UUID HID-сервиса и именем устройства;
  *   - обработку подключений/безопасности;
- *   - отправку HID-отчётов нажатий/отпусканий клавиш.
+ *   - отправку HID-отчётов нажатий/отпусканий клавиш;
+ *   - программный «сон»: остановку рекламы для экономии тока.
  *
- * Имя устройства задаётся в prj.conf: CONFIG_BT_DEVICE_NAME="stm32_button".
+ * Имя устройства задаётся в prj.conf: CONFIG_BT_DEVICE_NAME="Badge".
  */
 
 #ifndef BLE_H

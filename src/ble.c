@@ -1,9 +1,16 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
  *
- * Реализация Bluetooth LE HID-клавиатуры.
+ * Bluetooth LE HID-клавиатура "Badge".
  *
- * Подробнее см. ble.h.
+ * Модуль реализует:
+ *   - HIDS (Human Interface Device Service) поверх GATT;
+ *   - рекламу (advertising) с UUID HID-сервиса и именем устройства;
+ *   - обработку подключений/безопасности;
+ *   - отправку HID-отчётов нажатий/отпусканий клавиш;
+ *   - программный «сон»: остановку рекламы для экономии тока.
+ *
+ * Имя устройства задаётся в prj.conf: CONFIG_BT_DEVICE_NAME="Badge".
  */
 
 #include <string.h>
@@ -338,10 +345,10 @@ static void disconnected(struct bt_conn *conn, uint8_t reason)
 		hid_notify_enabled = false;
 	}
 
-	/* Перезапускаем рекламу с задержкой, чтобы выполнить вызов вне
-	 * контекста RX-потока HCI (иначе bt_le_adv_start() падает с -ENOMEM).
+	/* Не перезапускаем рекламу в режиме сна.
+	 * Перезапуск выполняем с задержкой, чтобы вызвать bt_le_adv_start()
+	 * вне RX-потока HCI (иначе падает с -ENOMEM).
 	 */
-	/* Не перезапускаем рекламу, если устройство в режиме сна. */
 	if (is_sleeping) {
 		return;
 	}

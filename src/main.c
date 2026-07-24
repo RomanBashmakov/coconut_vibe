@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 2016 Intel Corporation
  * SPDX-License-Identifier: Apache-2.0
  *
- * Демонстрация Bluetooth LE HID-клавиатуры "stm32_button".
+ * Bluetooth LE HID-клавиатура "Badge".
  *
- * По нажатию механической кнопки (sw0 / BOOT на PH3):
- *   - зажигается светодиод led0;
- *   - по BLE HID отправляется нажатие клавиши Enter,
- *     а при отжатии — отпускание (нуль-отчёт).
+ * Три механические кнопки отправляют HID-отчёты хосту:
+ *   sw0 (PH3) — Enter,
+ *   sw1 (PB6) — Cmd+C (Copy),
+ *   sw2 (PB7) — Cmd+V (Paste).
+ * Светодиод led0 индицирует нажатие.
  *
  * Энергосбережение:
  *   1) CONFIG_PM + CONFIG_TICKLESS_KERNEL: CPU1 (M4) входит в STOP2
@@ -71,10 +71,10 @@ int main(void)
 
 	LOG_INF("Старт: BLE HID \"%s\"", CONFIG_BT_DEVICE_NAME);
 
-	/* --- Кнопка + светодиод --- */
+	/* --- Кнопки + светодиод --- */
 	ret = button_init();
 	if (ret < 0) {
-		LOG_ERR("Инициализация кнопки/светодиода не удалась: %d", ret);
+		LOG_ERR("Инициализация кнопок/светодиода не удалась: %d", ret);
 	}
 
 	/* Регистрируем callback активности для сброса таймера сна. */
@@ -100,9 +100,6 @@ int main(void)
 	 * в прерываниях и системной workqueue. Уходим в вечный сон:
 	 * при CONFIG_PM + TICKLESS_KERNEL CPU1 войдёт в STOP2 и будет
 	 * пробуждаться только прерываниями IPCC (BLE от CPU2) или EXTI (кнопки).
-	 *
-	 * Раньше тут был цикл с k_sleep(K_SECONDS(10)) — он каждые 10 секунд
-	 * будил CPU по программному таймеру, не давая достичь минимального тока.
 	 */
 	k_sleep(K_FOREVER);
 

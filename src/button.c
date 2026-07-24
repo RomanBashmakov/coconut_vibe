@@ -26,14 +26,14 @@ BUILD_ASSERT(DT_NODE_HAS_STATUS_OKAY(SW0_NODE),
 	     "Не найден узел кнопки (alias sw0) в devicetree. "
 	     "Проверьте DTS платы: узел gpio-keys с алиасом sw0.");
 
-  /* sw1 = кнопка Copy (Ctrl+C) на PA0. */
-  #define SW1_NODE DT_ALIAS(sw1)
-  BUILD_ASSERT(DT_NODE_HAS_STATUS_OKAY(SW1_NODE),
-  	     "Не найден узел кнопки (alias sw1) в devicetree. "
-  	     "Добавьте узел gpio-keys с алиасом sw1 в app.overlay.");
-  
-  /* sw2 = кнопка Paste (Ctrl+V) на PA1. */
-  #define SW2_NODE DT_ALIAS(sw2)
+/* sw1 = кнопка Copy (Cmd+C) на PB6. */
+#define SW1_NODE DT_ALIAS(sw1)
+BUILD_ASSERT(DT_NODE_HAS_STATUS_OKAY(SW1_NODE),
+	     "Не найден узел кнопки (alias sw1) в devicetree. "
+	     "Добавьте узел gpio-keys с алиасом sw1 в app.overlay.");
+
+/* sw2 = кнопка Paste (Cmd+V) на PB7. */
+#define SW2_NODE DT_ALIAS(sw2)
 BUILD_ASSERT(DT_NODE_HAS_STATUS_OKAY(SW2_NODE),
 	     "Не найден узел кнопки (alias sw2) в devicetree. "
 	     "Добавьте узел gpio-keys с алиасом sw2 в app.overlay.");
